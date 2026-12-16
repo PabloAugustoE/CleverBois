@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Layout — creative0: Hero 7s, logotipos blancos, etapas 5s y galería auto
+   Layout — creative0: Grid 3x3 servicios, logotipos izq->der y galería auto
    ========================================================================== */
 
 .site-header {
@@ -110,7 +110,6 @@
   transition: background-color 320ms ease, color 320ms ease;
 }
 
-/* Diseño 1: Editorial limpio en pizarra utilizada */
 .hero[data-layout="editorial-slate"] .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -118,7 +117,6 @@
   align-items: center;
 }
 
-/* Diseño 2: Blanco secundario centrado y minimalista */
 .hero.hero--white {
   background: var(--bg-light);
   color: var(--text-inverse);
@@ -136,7 +134,6 @@
   order: -1;
 }
 
-/* Diseño 3: Minimalista en pizarra con acento eléctrico destacado */
 .hero[data-layout="minimal-lime-frame"] .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -331,7 +328,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Grid de 6 servicios en index.html
+   Grid de 6 servicios en index.html — siempre 3 arriba y 3 abajo
    -------------------------------------------------------------------------- */
 .grid-categories {
   display: grid;
@@ -378,7 +375,7 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: 1.35rem;
-  background: linear-gradient(180deg, rgba(20, 24, 31, 0.08) 25%, rgba(15, 18, 24, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(20, 24, 31, 0.08) 20%, rgba(15, 18, 24, 0.94) 100%);
   color: #ffffff;
 }
 
@@ -402,7 +399,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Logotipos con los que trabajamos — todos uniformados en blanco puro
+   Logotipos con los que trabajamos — desplazamiento izq -> der en blanco
    -------------------------------------------------------------------------- */
 .client-logos-head {
   display: flex;
@@ -418,13 +415,30 @@
   color: var(--text-muted);
 }
 
-.client-logos-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+.client-logos-marquee {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.client-logos-track {
+  display: flex;
   gap: 1rem;
+  width: max-content;
+  animation: clientLogosLeftToRight 26s linear infinite;
+}
+
+@keyframes clientLogosLeftToRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
 }
 
 .client-logo-tile {
+  flex: 0 0 clamp(140px, 22vw, 195px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -433,15 +447,13 @@
   border-radius: var(--radius-md);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .client-logo-tile:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 
-/* Fuerza cualquier logotipo subido a blanco puro manteniendo proporción */
 .client-logo-img {
   max-height: 28px;
   max-width: 118px;
@@ -449,12 +461,7 @@
   height: auto;
   object-fit: contain;
   filter: brightness(0) invert(1);
-  opacity: 0.9;
-  transition: opacity var(--transition-fast);
-}
-
-.client-logo-tile:hover .client-logo-img {
-  opacity: 1;
+  opacity: 0.92;
 }
 
 /* --------------------------------------------------------------------------
@@ -590,7 +597,7 @@
   background-color: var(--accent);
 }
 
-/* Galería de fotos con desplazamiento automático continuo */
+/* Galería de fotos con desplazamiento automático continuo sin pausa */
 .auto-gallery {
   position: relative;
   overflow: hidden;
@@ -602,11 +609,6 @@
   gap: 1.25rem;
   width: max-content;
   animation: galleryScroll 32s linear infinite;
-}
-
-.auto-gallery:hover .auto-gallery__track,
-.auto-gallery:focus-within .auto-gallery__track {
-  animation-play-state: paused;
 }
 
 @keyframes galleryScroll {
@@ -739,12 +741,6 @@
 /* --------------------------------------------------------------------------
    Breakpoints responsivos
    -------------------------------------------------------------------------- */
-@media (max-width: 1024px) {
-  .client-logos-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 960px) {
   .hero__grid,
   .hero[data-layout="clean-white-focus"] .hero__grid,
@@ -755,10 +751,6 @@
 
   .hero[data-layout="clean-white-focus"] .hero__media {
     order: 0;
-  }
-
-  .grid-categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .trust-logos {
@@ -780,11 +772,35 @@
     display: inline-flex;
   }
 
-  .client-logos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Mantiene siempre 3 columnas arriba y 3 abajo en dispositivos móviles */
+  .grid-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 
-  .grid-categories,
+  .category-card {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-md);
+  }
+
+  .category-card__overlay {
+    padding: 0.6rem;
+  }
+
+  .category-card__title {
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .category-card__desc {
+    display: none;
+  }
+
+  .category-card__extra {
+    margin-top: 0.35rem;
+    font-size: 0.68rem;
+  }
+
   .trust-logos,
   .footer__grid {
     grid-template-columns: 1fr;
@@ -794,6 +810,17 @@
   .hero-progress {
     grid-template-columns: 1fr;
     gap: 0.85rem;
+  }
+
+  .client-logo-tile {
+    flex-basis: 132px;
+    min-height: 64px;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .client-logo-img {
+    max-height: 22px;
+    max-width: 96px;
   }
 
   .gallery-slide {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lead Form — Validación y envío de diagnóstico/cotización en creative0
+   Lead Form — Validación y envío con selector de servicio en creative0
    ========================================================================== */
 
 (function () {
@@ -28,12 +28,12 @@
 
     const nameInput = document.getElementById("leadName");
     const emailInput = document.getElementById("leadEmail");
-    const goalInput = document.getElementById("leadGoal");
+    const goalSelect = document.getElementById("leadGoal");
     const consentInput = document.getElementById("leadConsent");
 
     const name = nameInput ? nameInput.value.trim() : "";
     const email = emailInput ? emailInput.value.trim() : "";
-    const goal = goalInput ? goalInput.value.trim() : "";
+    const selectedGoal = goalSelect ? goalSelect.value.trim() : "";
     const hasConsent = consentInput ? consentInput.checked : false;
 
     if (!name) {
@@ -48,19 +48,26 @@
       return;
     }
 
+    if (goalSelect && !selectedGoal) {
+      setFeedback("Selecciona en el desplegable qué servicio quieres mejorar primero.", "error");
+      goalSelect.focus();
+      return;
+    }
+
     if (!hasConsent) {
       setFeedback("Marca la casilla de aceptación para continuar con tu solicitud.", "error");
       if (consentInput) consentInput.focus();
       return;
     }
 
+    const goalText = selectedGoal || "la claridad y conexión de mi marca";
     const summaryText = encodeURIComponent(
-      `Hola creative0, soy ${name} (${email}). Quiero mejorar primero: ${goal || "la claridad y conexión de mi marca"}.`
+      `Hola creative0, soy ${name} (${email}). Quiero mejorar primero: ${goalText}.`
     );
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${summaryText}`;
 
     setFeedback(
-      `Listo, ${name}. Registramos tu solicitud para ${email}. Si quieres avanzar de inmediato, puedes abrir WhatsApp al +${WHATSAPP_NUMBER}.`,
+      `Listo, ${name}. Registramos tu interés en mejorar primero "${goalText}" y enviaremos respuesta a ${email}. También puedes abrir WhatsApp al +${WHATSAPP_NUMBER}.`,
       "success"
     );
 

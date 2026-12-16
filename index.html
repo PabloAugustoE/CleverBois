@@ -152,7 +152,7 @@
     </section>
 
     <!-- ===================================================================
-         Grid de 6 servicios enlazados a pages/*.html
+         Grid de 6 servicios enlazados a pages/*.html (3 arriba, 3 abajo)
          =================================================================== -->
     <section id="lineas" class="section section--surface">
       <div class="container">
@@ -253,63 +253,115 @@
     </section>
 
     <!-- ===================================================================
-         Logotipos con los que trabajamos (forzados a blanco uniforme)
+         Logotipos con los que trabajamos (desplazamiento izq -> der, blanco)
          =================================================================== -->
     <section id="aliados" class="section section--slate-compact" aria-label="Marcas y logotipos con los que trabajamos">
       <div class="container">
         <div class="client-logos-head">
           <span class="eyebrow">Marcas con las que trabajamos</span>
-          <p>Logotipos unificados en blanco puro — reemplaza las rutas en <code>src</code> por tus archivos.</p>
+          <p>Logotipos en blanco puro — reemplaza las rutas en <code>src</code> por tus archivos.</p>
         </div>
 
-        <div class="client-logos-grid">
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/vercel/ffffff"
-              alt="Logotipo cliente 1"
-              class="client-logo-img"
-              loading="lazy"
-            />
-          </div>
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/linear/ffffff"
-              alt="Logotipo cliente 2"
-              class="client-logo-img"
-              loading="lazy"
-            />
-          </div>
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/framer/ffffff"
-              alt="Logotipo cliente 3"
-              class="client-logo-img"
-              loading="lazy"
-            />
-          </div>
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/notion/ffffff"
-              alt="Logotipo cliente 4"
-              class="client-logo-img"
-              loading="lazy"
-            />
-          </div>
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/loom/ffffff"
-              alt="Logotipo cliente 5"
-              class="client-logo-img"
-              loading="lazy"
-            />
-          </div>
-          <div class="client-logo-tile">
-            <img
-              src="https://cdn.simpleicons.org/raycast/ffffff"
-              alt="Logotipo cliente 6"
-              class="client-logo-img"
-              loading="lazy"
-            />
+        <div class="client-logos-marquee" aria-label="Desplazamiento continuo de marcas de izquierda a derecha">
+          <div class="client-logos-track">
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/vercel/ffffff"
+                alt="Logotipo cliente 1"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/linear/ffffff"
+                alt="Logotipo cliente 2"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/framer/ffffff"
+                alt="Logotipo cliente 3"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/notion/ffffff"
+                alt="Logotipo cliente 4"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/loom/ffffff"
+                alt="Logotipo cliente 5"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile">
+              <img
+                src="https://cdn.simpleicons.org/raycast/ffffff"
+                alt="Logotipo cliente 6"
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Duplicado para bucle continuo de izquierda a derecha -->
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/vercel/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/linear/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/framer/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/notion/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/loom/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="client-logo-tile" aria-hidden="true">
+              <img
+                src="https://cdn.simpleicons.org/raycast/ffffff"
+                alt=""
+                class="client-logo-img"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -398,7 +450,7 @@
     </section>
 
     <!-- ===================================================================
-         Galería de fotos con desplazamiento automático continuo
+         Galería de fotos con desplazamiento automático continuo (sin pausa)
          =================================================================== -->
     <section id="galeria" class="section section--light" aria-label="Galería visual de creative0">
       <div class="container">
@@ -406,7 +458,7 @@
           <span class="eyebrow">Escenas de trabajo</span>
           <h2>Ideas, dirección visual y ejecución cercana</h2>
           <p class="mt-2">
-            Un recorrido continuo por momentos de creación, análisis y producción. Pasa el cursor o toca para pausar.
+            Un recorrido continuo por momentos de creación, análisis y producción.
           </p>
         </div>
 
@@ -507,7 +559,7 @@
             <span class="eyebrow">Empecemos</span>
             <h2>Cuéntanos qué quieres lograr</h2>
             <p class="mt-2 mb-4">
-              Déjanos tus datos y qué buscas resolver. Te respondemos con claridad y sin rodeos.
+              Déjanos tus datos y qué servicio deseas mejorar primero. Te respondemos con claridad y sin rodeos.
             </p>
 
             <form id="leadForm" class="mt-6" novalidate>
@@ -537,13 +589,15 @@
 
               <div class="form-group">
                 <label for="leadGoal" class="form-label">¿Qué quieres mejorar primero?</label>
-                <input
-                  type="text"
-                  id="leadGoal"
-                  name="goal"
-                  class="form-input"
-                  placeholder="Ej. Que se entienda mi oferta, atraer clientes o automatizar respuestas"
-                />
+                <select id="leadGoal" name="goal" class="form-input form-select" required>
+                  <option value="" disabled selected>Selecciona un servicio</option>
+                  <option value="Performance & Ads">Performance &amp; Ads</option>
+                  <option value="Contenido & Video">Contenido &amp; Video</option>
+                  <option value="Embudos & CRO">Embudos &amp; CRO</option>
+                  <option value="Automatización & CRM">Automatización &amp; CRM</option>
+                  <option value="Posicionamiento & Marca">Posicionamiento &amp; Marca</option>
+                  <option value="Analítica & Atribución">Analítica &amp; Atribución</option>
+                </select>
               </div>
 
               <label class="form-consent">

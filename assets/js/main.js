@@ -1,12 +1,11 @@
 /* ==========================================================================
-   Main — Menú móvil, navegación suave y control de galería en creative0
+   Main — Menú móvil y navegación en creative0
    ========================================================================== */
 
 (function () {
   const menuToggle = document.getElementById("menuToggle");
   const menuClose = document.getElementById("menuClose");
   const mobileDrawer = document.getElementById("mobileDrawer");
-  const autoGallery = document.getElementById("autoGallery");
 
   function openDrawer() {
     if (!mobileDrawer || !menuToggle) return;
@@ -59,27 +58,4 @@
       closeDrawer();
     }
   });
-
-  if (autoGallery) {
-    const track = autoGallery.querySelector(".auto-gallery__track");
-    if (track) {
-      autoGallery.addEventListener(
-        "touchstart",
-        () => {
-          track.style.animationPlayState = "paused";
-        },
-        { passive: true }
-      );
-
-      autoGallery.addEventListener(
-        "touchend",
-        () => {
-          window.setTimeout(() => {
-            track.style.animationPlayState = "running";
-          }, 1800);
-        },
-        { passive: true }
-      );
-    }
-  }
 })();

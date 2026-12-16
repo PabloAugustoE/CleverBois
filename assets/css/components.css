@@ -161,10 +161,31 @@
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
 .section--light .form-input {
   background-color: var(--bg-light);
   border-color: var(--border-white-subtle);
   color: var(--text-inverse);
+}
+
+.section--light .form-select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-inverse) 50%),
+    linear-gradient(135deg, var(--text-inverse) 50%, transparent 50%);
 }
 
 .form-input::placeholder {
