@@ -124,7 +124,7 @@ h3 {
 }
 
 /* --------------------------------------------------------------------------
-   Contenedores y secciones (alternancia negro / blanco secundario)
+   Contenedores y secciones (alternancia pizarra / blanco secundario)
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -163,14 +163,14 @@ h3 {
 }
 
 .section--light .eyebrow {
-  color: #090a0d;
+  color: var(--text-inverse);
   background-color: var(--accent);
   padding: 0.28rem 0.65rem;
   border-radius: var(--radius-pill);
 }
 
 .section--light .eyebrow::before {
-  background-color: #090a0d;
+  background-color: var(--text-inverse);
 }
 
 .section__header {

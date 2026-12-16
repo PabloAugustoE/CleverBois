@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Tokens — Negro principal, blanco secundario y Electric Lime (#b7f34a)
+   Tokens — Negro pizarra principal, blanco secundario y Electric Lime (#b7f34a)
    ========================================================================== */
 
 :root {
-  /* Paleta cromática: Negro principal, blanco secundario y electric lime */
-  --bg-page: #090a0d;
-  --bg-surface: #111318;
+  /* Paleta cromática: Negro pizarra principal, blanco secundario y electric lime */
+  --bg-page: #14181f;
+  --bg-surface: #1b2029;
   --bg-light: #ffffff;
   --bg-light-soft: #f5f7f2;
-  --bg-card: #161920;
-  --bg-card-hover: #1e222b;
-  --bg-footer: #050608;
+  --bg-card: #212732;
+  --bg-card-hover: #29303e;
+  --bg-footer: #0f1218;
 
   --text-primary: #ffffff;
-  --text-secondary: #c4c9d4;
-  --text-muted: #8b92a2;
-  --text-inverse: #090a0d;
+  --text-secondary: #cbd2de;
+  --text-muted: #939cab;
+  --text-inverse: #14181f;
 
   /* Color acento: Electric Lime */
   --accent: #b7f34a;
@@ -26,7 +26,7 @@
   /* Bordes y separadores */
   --border-subtle: rgba(255, 255, 255, 0.12);
   --border-light: rgba(183, 243, 74, 0.42);
-  --border-white-subtle: rgba(9, 10, 13, 0.1);
+  --border-white-subtle: rgba(20, 24, 31, 0.1);
 
   /* Estados y feedback */
   --success-bg: rgba(183, 243, 74, 0.14);
@@ -57,9 +57,9 @@
   --radius-lg: 18px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.48);
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --shadow-sm: 0 2px 8px rgba(10, 13, 18, 0.28);
+  --shadow-md: 0 18px 40px rgba(10, 13, 18, 0.45);
+  --shadow-card: 0 8px 24px rgba(10, 13, 18, 0.32);
   --shadow-lime: 0 0 0 1px rgba(183, 243, 74, 0.35), 0 10px 28px rgba(183, 243, 74, 0.18);
   --shadow-float: 0 8px 22px rgba(22, 163, 74, 0.35);
 
