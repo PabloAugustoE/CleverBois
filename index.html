@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clever Bois — Marketing, Performance, Contenido y Automatización</title>
+  <meta
+    name="description"
+    content="Clever Bois: campañas de performance, contenido y video, embudos CRO, automatización y CRM, posicionamiento de marca y analítica para escalar con claridad."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       Encabezado — Clever Bois
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio Clever Bois">
+        <span class="brand-logo__mark">CB</span>
+        <span>Clever Bois</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" aria-current="page">Inicio</a></li>
+          <li><a href="#lineas" class="nav-link">Servicios</a></li>
+          <li><a href="#destacado" class="nav-link">Metodología</a></li>
+          <li><a href="#sectores" class="nav-link">Sectores</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contacto" class="btn btn--ghost">Diagnóstico</a>
+        <a
+          href="https://wa.me/593960626748?text=Hola%20Clever%20Bois%2C%20quiero%20cotizar%20un%20servicio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--sm"
+        >
+          Cotizar por WhatsApp
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Abrir menú"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <span class="brand-logo">
+          <span class="brand-logo__mark">CB</span>
+          <span>Clever Bois</span>
+        </span>
+        <button type="button" id="menuClose" aria-label="Cerrar menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
+        <a href="index.html" class="drawer-link">Inicio</a>
+        <a href="#lineas" class="drawer-link">Servicios</a>
+        <a href="#destacado" class="drawer-link">Metodología</a>
+        <a href="#sectores" class="drawer-link">Sectores</a>
+        <a href="#contacto" class="drawer-link">Contacto</a>
+      </nav>
+
+      <a
+        href="https://wa.me/593960626748?text=Hola%20Clever%20Bois%2C%20quiero%20cotizar%20un%20servicio."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary drawer-link"
+      >
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         Hero cambiante cada 3 segundos con barra de llenado
+         =================================================================== -->
+    <section id="heroSection" class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <span id="heroEyebrow" class="eyebrow">Clever Bois · Adquisición Digital</span>
+            <h1 id="heroTitle" class="hero__title">
+              ESCALA VENTAS CON <span class="hero__accent-word">PERFORMANCE</span> PRECISO
+            </h1>
+            <p id="heroDescription" class="lead">
+              Campañas en Meta, Google y TikTok enfocadas en retorno real, pruebas creativas constantes y prospectos listos para comprar.
+            </p>
+
+            <div class="hero__actions">
+              <a
+                id="heroPrimaryCta"
+                href="https://wa.me/593960626748?text=Hola%20Clever%20Bois%2C%20quiero%20cotizar%20Performance%20%26%20Ads."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >
+                Cotizar por WhatsApp
+              </a>
+              <a href="#lineas" class="btn btn--secondary">Ver 6 servicios</a>
+            </div>
+
+            <div id="heroMetrics" class="hero__metrics"></div>
+          </div>
+
+          <div class="hero__media">
+            <img
+              id="heroImage"
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
+              alt="Panel de rendimiento y campañas de Clever Bois"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <div id="heroProgress" class="hero-progress" aria-label="Progreso automático del hero cada 3 segundos"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Grid de 6 servicios enlazados directamente a pages/*.html
+         =================================================================== -->
+    <section id="lineas" class="section section--surface">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Servicios de Clever Bois</span>
+          <h2>Seis líneas enfocadas en captar, convertir y escalar</h2>
+          <p class="mt-2">
+            Selecciona cualquier servicio para ver su alcance detallado, entregables y cotización directa.
+          </p>
+        </div>
+
+        <div class="grid-categories">
+          <a href="pages/performance-ads.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+              alt="Campañas de Performance y Paid Media de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Performance &amp; Ads</h3>
+              <p class="category-card__desc">Campañas orientadas a ventas y generación de prospectos en Meta, Google y TikTok.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+
+          <a href="pages/contenido-video.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=80"
+              alt="Producción de contenido y creatividad de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Contenido &amp; Video</h3>
+              <p class="category-card__desc">Guiones, piezas verticales y formatos nativos pensados para retener y persuadir.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+
+          <a href="pages/embudos-cro.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+              alt="Diseño web y optimización de conversión de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Embudos &amp; CRO</h3>
+              <p class="category-card__desc">Landing pages rápidas y claras construidas para convertir visitas en citas o compras.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+
+          <a href="pages/automatizacion-crm.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80"
+              alt="Automatización comercial y CRM de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Automatización &amp; CRM</h3>
+              <p class="category-card__desc">Flujos de seguimiento por WhatsApp y correo para responder en segundos y cerrar más.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+
+          <a href="pages/posicionamiento-marca.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+              alt="Identidad y posicionamiento de marca de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Posicionamiento &amp; Marca</h3>
+              <p class="category-card__desc">Propuesta de valor, narrativa comercial y sistema visual coherente en cada punto de contacto.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+
+          <a href="pages/analitica-atribucion.html" class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80"
+              alt="Analítica y tableros ejecutivos de Clever Bois"
+              class="category-card__img"
+              loading="lazy"
+            />
+            <div class="category-card__overlay">
+              <h3 class="category-card__title">Analítica &amp; Atribución</h3>
+              <p class="category-card__desc">Tableros en tiempo real para medir costo de adquisición, margen y retorno por canal.</p>
+              <p class="category-card__extra">Ver servicio →</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Metodología por etapas (showcase.js)
+         =================================================================== -->
+    <section id="destacado" class="section">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Cómo trabajamos en Clever Bois</span>
+          <h2>Un proceso claro de principio a fin</h2>
+        </div>
+
+        <div class="grid-split">
+          <div class="showcase__media">
+            <img
+              id="showcaseImage"
+              src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80"
+              alt="Diagnóstico estratégico y auditoría de embudo en Clever Bois"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="showcase__content">
+            <div class="tabs" role="tablist" aria-label="Etapas de trabajo de Clever Bois">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-stage="diagnostico">
+                Diagnóstico
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="lanzamiento">
+                Lanzamiento
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="escalamiento">
+                Escalamiento
+              </button>
+            </div>
+
+            <h3 id="showcaseTitle">Auditoría de embudo, oferta y rentabilidad unitaria — Clever Bois</h3>
+            <p id="showcaseDescription">
+              En Clever Bois analizamos tus canales actuales, mensajes comerciales y puntos de fuga para construir un plan de acción con prioridades claras desde la primera semana.
+            </p>
+
+            <ul id="showcaseBullets" class="showcase__bullets">
+              <li>Revisión técnica de medición, eventos y atribución por canal</li>
+              <li>Análisis de oferta, competencia y ángulos creativos</li>
+              <li>Proyección de presupuesto y metas por etapa</li>
+            </ul>
+
+            <div>
+              <a href="#contacto" class="btn btn--primary">Solicitar diagnóstico</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Sectores atendidos
+         =================================================================== -->
+    <section id="sectores" class="section section--surface">
+      <div class="container">
+        <div class="trust-strip__bar">
+          <div>
+            <span class="eyebrow">Cobertura sectorial</span>
+            <h2>Adaptado a modelos que buscan crecer con orden</h2>
+          </div>
+          <a href="#contacto" class="btn btn--secondary btn--sm">Consultar mi sector</a>
+        </div>
+
+        <div class="trust-logos">
+          <div class="trust-logo-item">E-Commerce &amp; Retail</div>
+          <div class="trust-logo-item">Salud &amp; Clínicas</div>
+          <div class="trust-logo-item">Inmobiliaria &amp; Construcción</div>
+          <div class="trust-logo-item">Educación &amp; EdTech</div>
+          <div class="trust-logo-item">Servicios B2B &amp; SaaS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Captación y cotización (lead-form.js)
+         =================================================================== -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="lead-box">
+          <div class="lead-box__media">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+              alt="Equipo de Clever Bois preparando propuestas para clientes"
+              loading="lazy"
+            />
+          </div>
+
+          <div>
+            <span class="eyebrow">Empieza con Clever Bois</span>
+            <h2>Solicita tu diagnóstico o propuesta</h2>
+            <p class="mt-2 mb-4">
+              Déjanos tus datos y tu objetivo principal para prepararte un plan directo o abrir conversación por WhatsApp.
+            </p>
+
+            <form id="leadForm" class="mt-6" novalidate>
+              <div class="form-group">
+                <label for="leadName" class="form-label">Nombre y empresa</label>
+                <input
+                  type="text"
+                  id="leadName"
+                  name="name"
+                  class="form-input"
+                  placeholder="Ej. Mateo Silva — Marca Nova"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="leadEmail" class="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="leadEmail"
+                  name="email"
+                  class="form-input"
+                  placeholder="nombre@tuempresa.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="leadGoal" class="form-label">Objetivo principal</label>
+                <input
+                  type="text"
+                  id="leadGoal"
+                  name="goal"
+                  class="form-input"
+                  placeholder="Ej. Escalar ventas, generar prospectos o automatizar seguimiento"
+                />
+              </div>
+
+              <label class="form-consent">
+                <input type="checkbox" id="leadConsent" required />
+                <span>
+                  Acepto recibir información y propuestas comerciales de Clever Bois conforme a la política de privacidad.
+                </span>
+              </label>
+
+              <button type="submit" class="btn btn--primary">Solicitar propuesta</button>
+              <p id="leadFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Pie de página — Clever Bois
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <span class="brand-logo__mark">CB</span>
+            <span>Clever Bois</span>
+          </a>
+          <p class="mt-4">
+            Estrategia, pauta digital, contenido y automatización diseñados para escalar negocios con claridad operativa.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Servicios</h3>
+          <ul class="footer__links">
+            <li><a href="pages/performance-ads.html">Performance &amp; Ads</a></li>
+            <li><a href="pages/contenido-video.html">Contenido &amp; Video</a></li>
+            <li><a href="pages/embudos-cro.html">Embudos &amp; CRO</a></li>
+            <li><a href="pages/automatizacion-crm.html">Automatización &amp; CRM</a></li>
+            <li><a href="pages/posicionamiento-marca.html">Posicionamiento &amp; Marca</a></li>
+            <li><a href="pages/analitica-atribucion.html">Analítica &amp; Atribución</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Agencia</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#lineas">Todos los servicios</a></li>
+            <li><a href="#destacado">Metodología</a></li>
+            <li><a href="#sectores">Sectores</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Contacto</h3>
+          <ul class="footer__links">
+            <li>
+              <a
+                href="https://wa.me/593960626748?text=Hola%20Clever%20Bois%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +593 96 062 6748
+              </a>
+            </li>
+            <li><a href="#contacto">contacto@cleverbois.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Clever Bois. Todos los derechos reservados.</span>
+        <span>Privacidad · Términos de servicio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Botón Flotante de WhatsApp (Esquina inferior derecha)
+       ===================================================================== -->
+  <a
+    href="https://wa.me/593960626748?text=Hola%20Clever%20Bois%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chatear por WhatsApp con Clever Bois al 593960626748"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.84 11.84 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42zm-8.45 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.85 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+    <span class="whatsapp-float__label">WhatsApp</span>
+  </a>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/hero-slider.js" defer></script>
+  <script src="assets/js/showcase.js" defer></script>
+  <script src="assets/js/lead-form.js" defer></script>
+</body>
+</html>
