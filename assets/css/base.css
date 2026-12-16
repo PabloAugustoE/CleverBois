@@ -77,16 +77,16 @@ p {
 h1 {
   font-size: var(--text-3xl);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+  font-size: clamp(1.55rem, 2.9vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
@@ -98,23 +98,33 @@ h3 {
 }
 
 .lead {
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
   line-height: 1.65;
   color: var(--text-secondary);
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
-   Contenedores y secciones
+   Contenedores y secciones (alternancia negro / blanco secundario)
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -124,11 +134,43 @@ h3 {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: clamp(3.75rem, 6vw, 5.75rem);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
 }
 
 .section--surface {
   background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section--light {
+  background-color: var(--bg-light);
+  color: var(--text-inverse);
+}
+
+.section--light h2,
+.section--light h3,
+.section--light .trust-logo-item {
+  color: var(--text-inverse);
+}
+
+.section--light .section__header p,
+.section--light .showcase__bullets li,
+.section--light .lead {
+  color: #464c59;
+}
+
+.section--light .eyebrow {
+  color: #090a0d;
+  background-color: var(--accent);
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.section--light .eyebrow::before {
+  background-color: #090a0d;
 }
 
 .section__header {
