@@ -1,0 +1,86 @@
+{
+  "brand": {
+    "name": "Clever Bois",
+    "shortName": "CB",
+    "tagline": "Estrategia, pauta digital, contenido y automatización diseñados para escalar negocios con claridad operativa.",
+    "whatsapp": "593960626748",
+    "whatsappDisplay": "+593 96 062 6748",
+    "email": "contacto@cleverbois.com",
+    "copyright": "© 2026 Clever Bois. Todos los derechos reservados."
+  },
+  "services": [
+    {
+      "id": "performance-ads",
+      "slug": "performance-ads",
+      "title": "Performance & Ads",
+      "url": "pages/performance-ads.html",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+      "alt": "Campañas de Performance y Paid Media de Clever Bois",
+      "shortDescription": "Campañas orientadas a ventas y generación de prospectos en Meta, Google y TikTok.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Performance & Ads."
+    },
+    {
+      "id": "contenido-video",
+      "slug": "contenido-video",
+      "title": "Contenido & Video",
+      "url": "pages/contenido-video.html",
+      "image": "https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=80",
+      "alt": "Producción de contenido y creatividad de Clever Bois",
+      "shortDescription": "Guiones, piezas verticales y formatos nativos pensados para retener y persuadir.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Contenido & Video."
+    },
+    {
+      "id": "embudos-cro",
+      "slug": "embudos-cro",
+      "title": "Embudos & CRO",
+      "url": "pages/embudos-cro.html",
+      "image": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80",
+      "alt": "Diseño web y optimización de conversión de Clever Bois",
+      "shortDescription": "Landing pages rápidas y claras construidas para convertir visitas en citas o compras.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Embudos & CRO."
+    },
+    {
+      "id": "automatizacion-crm",
+      "slug": "automatizacion-crm",
+      "title": "Automatización & CRM",
+      "url": "pages/automatizacion-crm.html",
+      "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80",
+      "alt": "Automatización comercial y CRM de Clever Bois",
+      "shortDescription": "Flujos de seguimiento por WhatsApp y correo para responder en segundos y cerrar más.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Automatización & CRM."
+    },
+    {
+      "id": "posicionamiento-marca",
+      "slug": "posicionamiento-marca",
+      "title": "Posicionamiento & Marca",
+      "url": "pages/posicionamiento-marca.html",
+      "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+      "alt": "Identidad y posicionamiento de marca de Clever Bois",
+      "shortDescription": "Propuesta de valor, narrativa comercial y sistema visual coherente en cada punto de contacto.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Posicionamiento & Marca."
+    },
+    {
+      "id": "analitica-atribucion",
+      "slug": "analitica-atribucion",
+      "title": "Analítica & Atribución",
+      "url": "pages/analitica-atribucion.html",
+      "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80",
+      "alt": "Analítica y tableros ejecutivos de Clever Bois",
+      "shortDescription": "Tableros en tiempo real para medir costo de adquisición, margen y retorno por canal.",
+      "ctaLabel": "Ver servicio →",
+      "whatsappMessage": "Hola Clever Bois, quiero cotizar el servicio de Analítica & Atribución."
+    }
+  ],
+  "sectors": [
+    "E-Commerce & Retail",
+    "Salud & Clínicas",
+    "Inmobiliaria & Construcción",
+    "Educación & EdTech",
+    "Servicios B2B & SaaS"
+  ]
+}
