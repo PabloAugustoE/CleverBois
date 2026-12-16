@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base — Estilos globales, tipografía y utilidades Clever Bois
+   Base — Estilos globales y textura de pizarra utilizada para Clever Bois
    ========================================================================== */
 
 *,
@@ -20,6 +20,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--text-primary);
+  background: var(--slate-used-bg);
   background-color: var(--bg-page);
   overflow-x: hidden;
 }
@@ -124,7 +125,7 @@ h3 {
 }
 
 /* --------------------------------------------------------------------------
-   Contenedores y secciones (alternancia pizarra / blanco secundario)
+   Contenedores y secciones (pizarra usada / blanco secundario)
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -135,18 +136,20 @@ h3 {
 
 .section {
   padding-block: clamp(3.75rem, 6vw, 5.75rem);
+  background: var(--slate-used-bg);
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
 
 .section--surface {
+  background: var(--slate-used-surface);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border-block: 1px solid var(--border-subtle);
 }
 
 .section--light {
-  background-color: var(--bg-light);
+  background: var(--bg-light);
   color: var(--text-inverse);
 }
 

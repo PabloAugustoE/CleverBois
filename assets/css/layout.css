@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Layout — Estructura de secciones, hero 3s y rejillas de Clever Bois
+   Layout — Estructura de secciones, pizarra usada, hero 3s y rejillas
    ========================================================================== */
 
 .site-header {
@@ -90,6 +90,7 @@
 .hero {
   position: relative;
   padding-block: clamp(3rem, 6.5vw, 5.25rem);
+  background: var(--slate-used-bg);
   background-color: var(--bg-page);
   color: var(--text-primary);
   border-bottom: 1px solid var(--border-subtle);
@@ -98,7 +99,7 @@
 
 /* Variante secundaria blanca del hero en la rotación de 3s */
 .hero.hero--white {
-  background-color: var(--bg-light);
+  background: var(--bg-light);
   color: var(--text-inverse);
   border-bottom-color: var(--border-white-subtle);
 }
@@ -495,9 +496,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   Pie de página
+   Pie de página con textura de pizarra utilizada
    -------------------------------------------------------------------------- */
 .site-footer {
+  background:
+    radial-gradient(ellipse 58% 42% at 22% 25%, rgba(255, 255, 255, 0.032) 0%, transparent 74%),
+    radial-gradient(ellipse 50% 38% at 80% 70%, rgba(255, 255, 255, 0.025) 0%, transparent 72%),
+    var(--chalk-grain),
+    var(--bg-footer);
   background-color: var(--bg-footer);
   color: var(--text-primary);
   border-top: 1px solid var(--border-subtle);
