@@ -1,84 +1,81 @@
 /* ==========================================================================
-   Lead Form JS — Validación y envío por WhatsApp de Clever Bois
+   Lead Form — Validación y envío de diagnóstico/cotización en creative0
    ========================================================================== */
 
 (function () {
   const WHATSAPP_NUMBER = "593960626748";
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  const leadForm = document.getElementById("leadForm");
-  if (!leadForm) return;
-
-  const nameInput = document.getElementById("leadName");
-  const emailInput = document.getElementById("leadEmail");
-  const goalInput = document.getElementById("leadGoal");
-  const consentInput = document.getElementById("leadConsent");
+  const form = document.getElementById("leadForm");
   const feedbackEl = document.getElementById("leadFeedback");
 
-  function showFeedback(type, message, waUrl) {
-    if (!feedbackEl) return;
-    feedbackEl.className = `form-feedback form-feedback--${type}`;
+  if (!form || !feedbackEl) return;
 
-    if (waUrl) {
-      feedbackEl.innerHTML = `${message} <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Abrir WhatsApp →</a>`;
-    } else {
-      feedbackEl.textContent = message;
+  function setFeedback(message, type) {
+    feedbackEl.textContent = message;
+    feedbackEl.className = "form-feedback";
+    if (type === "success") {
+      feedbackEl.classList.add("form-feedback--success");
+    } else if (type === "error") {
+      feedbackEl.classList.add("form-feedback--error");
     }
   }
 
-  function detectServiceContext() {
-    const heading = document.querySelector("h1.hero__title");
-    const pageTitle = heading ? heading.textContent.trim() : "Diagnóstico General";
-    return pageTitle;
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  leadForm.addEventListener("submit", (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const nameVal = nameInput ? nameInput.value.trim() : "";
-    const emailVal = emailInput ? emailInput.value.trim() : "";
-    const goalVal = goalInput ? goalInput.value.trim() : "";
-    const consentOk = consentInput ? consentInput.checked : true;
+    const nameInput = document.getElementById("leadName");
+    const emailInput = document.getElementById("leadEmail");
+    const goalInput = document.getElementById("leadGoal");
+    const consentInput = document.getElementById("leadConsent");
 
-    if (nameVal.length < 2) {
-      showFeedback("error", "Por favor, ingresa tu nombre o el nombre de tu empresa.");
+    const name = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const goal = goalInput ? goalInput.value.trim() : "";
+    const hasConsent = consentInput ? consentInput.checked : false;
+
+    if (!name) {
+      setFeedback("Por favor, escribe tu nombre y marca para saber con quién hablamos.", "error");
       if (nameInput) nameInput.focus();
       return;
     }
 
-    if (!EMAIL_REGEX.test(emailVal)) {
-      showFeedback("error", "Ingresa un correo electrónico válido para que podamos contactarte.");
+    if (!email || !isValidEmail(email)) {
+      setFeedback("Ingresa un correo electrónico válido para poder enviarte respuesta.", "error");
       if (emailInput) emailInput.focus();
       return;
     }
 
-    if (!consentOk) {
-      showFeedback("error", "Debes aceptar la política de privacidad para continuar.");
+    if (!hasConsent) {
+      setFeedback("Marca la casilla de aceptación para continuar con tu solicitud.", "error");
       if (consentInput) consentInput.focus();
       return;
     }
 
-    const serviceContext = detectServiceContext();
-    const messageLines = [
-      `Hola Clever Bois, solicito información desde: ${serviceContext}`,
-      `• Nombre / Empresa: ${nameVal}`,
-      `• Correo: ${emailVal}`
-    ];
+    const summaryText = encodeURIComponent(
+      `Hola creative0, soy ${name} (${email}). Quiero mejorar primero: ${goal || "la claridad y conexión de mi marca"}.`
+    );
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${summaryText}`;
 
-    if (goalVal) {
-      messageLines.push(`• Objetivo: ${goalVal}`);
-    }
-
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      messageLines.join("\n")
-    )}`;
-
-    showFeedback(
-      "success",
-      `Solicitud lista para ${nameVal}.`,
-      waUrl
+    setFeedback(
+      `Listo, ${name}. Registramos tu solicitud para ${email}. Si quieres avanzar de inmediato, puedes abrir WhatsApp al +${WHATSAPP_NUMBER}.`,
+      "success"
     );
 
-    leadForm.reset();
+    let waLink = document.getElementById("leadWhatsappDirect");
+    if (!waLink) {
+      waLink = document.createElement("a");
+      waLink.id = "leadWhatsappDirect";
+      waLink.className = "btn btn--secondary btn--sm mt-4";
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      feedbackEl.insertAdjacentElement("afterend", waLink);
+    }
+    waLink.href = waUrl;
+    waLink.textContent = "Enviar este resumen por WhatsApp →";
+
+    form.reset();
   });
 })();

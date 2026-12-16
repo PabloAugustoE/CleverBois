@@ -1,52 +1,85 @@
 /* ==========================================================================
-   Main JS — Menú móvil y navegación general Clever Bois
+   Main — Menú móvil, navegación suave y control de galería en creative0
    ========================================================================== */
 
 (function () {
   const menuToggle = document.getElementById("menuToggle");
   const menuClose = document.getElementById("menuClose");
   const mobileDrawer = document.getElementById("mobileDrawer");
+  const autoGallery = document.getElementById("autoGallery");
 
-  if (!menuToggle || !mobileDrawer) return;
-
-  function setDrawerState(isOpen) {
-    mobileDrawer.classList.toggle("is-open", isOpen);
-    mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    document.body.style.overflow = isOpen ? "hidden" : "";
-
-    if (isOpen && menuClose) {
+  function openDrawer() {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.add("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "false");
+    menuToggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    if (menuClose) {
       menuClose.focus();
-    } else if (!isOpen) {
-      menuToggle.focus();
     }
   }
 
-  menuToggle.addEventListener("click", () => {
-    setDrawerState(true);
-  });
+  function closeDrawer() {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.remove("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "true");
+    menuToggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    menuToggle.focus();
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", openDrawer);
+  }
 
   if (menuClose) {
-    menuClose.addEventListener("click", () => {
-      setDrawerState(false);
+    menuClose.addEventListener("click", closeDrawer);
+  }
+
+  if (mobileDrawer) {
+    mobileDrawer.addEventListener("click", (event) => {
+      if (event.target === mobileDrawer) {
+        closeDrawer();
+      }
+    });
+
+    const drawerLinks = mobileDrawer.querySelectorAll("a.drawer-link");
+    drawerLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        mobileDrawer.setAttribute("aria-hidden", "true");
+        if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      });
     });
   }
 
-  mobileDrawer.addEventListener("click", (event) => {
-    if (event.target === mobileDrawer) {
-      setDrawerState(false);
-    }
-  });
-
-  mobileDrawer.querySelectorAll("a.drawer-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      setDrawerState(false);
-    });
-  });
-
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
-      setDrawerState(false);
+    if (event.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+      closeDrawer();
     }
   });
+
+  if (autoGallery) {
+    const track = autoGallery.querySelector(".auto-gallery__track");
+    if (track) {
+      autoGallery.addEventListener(
+        "touchstart",
+        () => {
+          track.style.animationPlayState = "paused";
+        },
+        { passive: true }
+      );
+
+      autoGallery.addEventListener(
+        "touchend",
+        () => {
+          window.setTimeout(() => {
+            track.style.animationPlayState = "running";
+          }, 1800);
+        },
+        { passive: true }
+      );
+    }
+  }
 })();

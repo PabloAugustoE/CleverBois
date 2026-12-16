@@ -1,104 +1,148 @@
 /* ==========================================================================
-   Showcase JS — Pestañas interactivas de metodología Clever Bois
+   Showcase — Pestañas de metodología con avance automático cada 5 segundos
    ========================================================================== */
 
 (function () {
+  const AUTO_INTERVAL_MS = 5000;
+
   const STAGES = {
     diagnostico: {
-      title: "Auditoría de embudo, oferta y rentabilidad unitaria — Clever Bois",
+      title: "¿Qué siente y qué duda tiene tu cliente antes de decir sí?",
       description:
-        "En Clever Bois analizamos tus canales actuales, mensajes comerciales y puntos de fuga para construir un plan de acción con prioridades claras desde la primera semana.",
+        "Revisamos cómo hablas hoy de tu marca, qué promesas se entienden a la primera y dónde se pierde el interés antes de contactar o comprar.",
+      bullets: [
+        "Lectura de fricción emocional y claridad de propuesta",
+        "Revisión de canales, mensajes y puntos de contacto",
+        "Prioridades simples para actuar desde la primera semana",
+      ],
       image:
         "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80",
-      alt: "Diagnóstico estratégico y auditoría de embudo en Clever Bois",
-      bullets: [
-        "Revisión técnica de medición, eventos y atribución por canal",
-        "Análisis de oferta, competencia y ángulos creativos",
-        "Proyección de presupuesto y metas por etapa"
-      ]
+      imageAlt: "Etapa 01 de conexión y diagnóstico en creative0",
     },
     lanzamiento: {
-      title: "Ejecución coordinada de campañas, piezas y páginas de conversión",
+      title: "Mensajes claros, piezas visuales y recorridos sin tropiezos",
       description:
-        "Activamos tus anuncios, piezas creativas, embudos y flujos de seguimiento con una estructura limpia lista para recibir y calificar prospectos.",
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
-      alt: "Lanzamiento de campañas y embudos en Clever Bois",
+        "Traducimos la estrategia en anuncios, páginas y contenidos directos que hablan el idioma de quien te lee y le facilitan dar el siguiente paso.",
       bullets: [
-        "Configuración de campañas en Meta, Google o TikTok según objetivo",
-        "Publicación de landing pages, guiones y piezas adaptadas al formato",
-        "Conexión con CRM, WhatsApp y seguimiento automatizado"
-      ]
+        "Titulares y ganchos centrados en deseos y alivio de dudas",
+        "Diseño limpio en pizarra, blanco o acento eléctrico según el bloque",
+        "Conexión directa a WhatsApp, formularios o seguimiento ordenado",
+      ],
+      image:
+        "https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1000&q=80",
+      imageAlt: "Etapa 02 de mensaje y puesta en marcha en creative0",
     },
     escalamiento: {
-      title: "Optimización continua por datos, margen y retorno sostenido",
+      title: "Ajustamos con señales reales sin perder el trato humano",
       description:
-        "Iteramos sobre lo que mejor convierte, pausamos lo que no rinde y escalamos presupuesto con tableros claros para proteger el retorno.",
+        "Observamos qué conecta más, qué preguntas se repiten y dónde conviene invertir más o frenar para crecer con calma y control.",
+      bullets: [
+        "Lectura sencilla de respuestas, clics y oportunidades reales",
+        "Refinamiento continuo de mensajes y piezas creativas",
+        "Acompañamiento cercano para sostener el ritmo de crecimiento",
+      ],
       image:
         "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80",
-      alt: "Escalamiento y lectura de métricas en Clever Bois",
-      bullets: [
-        "Rotación periódica de creatividades y segmentos de mayor rendimiento",
-        "Ajuste de embudos y tiempos de respuesta comercial",
-        "Lectura ejecutiva de CAC, conversión y retorno por canal"
-      ]
-    }
+      imageAlt: "Etapa 03 de escala con sentido en creative0",
+    },
   };
 
-  const tabButtons = Array.from(document.querySelectorAll(".tab-btn[data-stage]"));
+  const tabList = document.querySelectorAll('[role="tab"][data-stage]');
   const titleEl = document.getElementById("showcaseTitle");
   const descEl = document.getElementById("showcaseDescription");
   const bulletsEl = document.getElementById("showcaseBullets");
   const imageEl = document.getElementById("showcaseImage");
+  const timerFillEl = document.getElementById("stageTimerFill");
+  const showcaseSection = document.getElementById("destacado");
 
-  if (!tabButtons.length || !titleEl || !descEl || !bulletsEl || !imageEl) return;
+  if (!tabList.length || !titleEl) return;
+
+  const keys = Array.from(tabList).map((tab) => tab.dataset.stage);
+  let activeIndex = 0;
+  let intervalId = null;
+  let isPaused = false;
+
+  function restartTimerBar() {
+    if (!timerFillEl) return;
+    timerFillEl.classList.remove("is-running");
+    timerFillEl.style.animation = "none";
+    void timerFillEl.offsetWidth;
+    timerFillEl.style.animation = "";
+    if (!isPaused) {
+      timerFillEl.classList.add("is-running");
+    }
+  }
 
   function renderStage(stageKey) {
     const data = STAGES[stageKey];
     if (!data) return;
 
-    tabButtons.forEach((btn) => {
-      const isSelected = btn.dataset.stage === stageKey;
-      btn.setAttribute("aria-selected", String(isSelected));
-    });
-
     titleEl.textContent = data.title;
-    descEl.textContent = data.description;
-    imageEl.src = data.image;
-    imageEl.alt = data.alt;
+    if (descEl) descEl.textContent = data.description;
 
-    bulletsEl.innerHTML = "";
-    data.bullets.forEach((point) => {
-      const li = document.createElement("li");
-      li.textContent = point;
-      bulletsEl.appendChild(li);
-    });
+    if (bulletsEl) {
+      bulletsEl.innerHTML = data.bullets.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    if (imageEl) {
+      imageEl.style.opacity = "0.35";
+      window.setTimeout(() => {
+        imageEl.src = data.image;
+        imageEl.alt = data.imageAlt;
+        imageEl.style.opacity = "1";
+      }, 120);
+    }
   }
 
-  tabButtons.forEach((btn, idx) => {
-    btn.addEventListener("click", () => {
-      renderStage(btn.dataset.stage);
+  function selectStage(index, resetCycle) {
+    activeIndex = ((index % keys.length) + keys.length) % keys.length;
+    const targetKey = keys[activeIndex];
+
+    tabList.forEach((tab, idx) => {
+      tab.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
     });
 
-    btn.addEventListener("keydown", (event) => {
-      let nextIdx = null;
-      if (event.key === "ArrowRight") {
-        nextIdx = (idx + 1) % tabButtons.length;
-      } else if (event.key === "ArrowLeft") {
-        nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
-      }
+    renderStage(targetKey);
+    restartTimerBar();
 
-      if (nextIdx !== null) {
-        event.preventDefault();
-        const nextBtn = tabButtons[nextIdx];
-        nextBtn.focus();
-        renderStage(nextBtn.dataset.stage);
-      }
+    if (resetCycle) {
+      startAutoCycle();
+    }
+  }
+
+  function startAutoCycle() {
+    if (intervalId) window.clearInterval(intervalId);
+    if (isPaused) return;
+
+    intervalId = window.setInterval(() => {
+      selectStage(activeIndex + 1, false);
+    }, AUTO_INTERVAL_MS);
+  }
+
+  tabList.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      selectStage(idx, true);
     });
   });
 
-  const initialTab = tabButtons.find((btn) => btn.getAttribute("aria-selected") === "true") || tabButtons[0];
-  if (initialTab) {
-    renderStage(initialTab.dataset.stage);
+  if (showcaseSection) {
+    showcaseSection.addEventListener("mouseenter", () => {
+      isPaused = true;
+      if (intervalId) window.clearInterval(intervalId);
+      if (timerFillEl) {
+        timerFillEl.style.animationPlayState = "paused";
+      }
+    });
+
+    showcaseSection.addEventListener("mouseleave", () => {
+      isPaused = false;
+      if (timerFillEl) {
+        timerFillEl.style.animationPlayState = "running";
+      }
+      startAutoCycle();
+    });
   }
+
+  selectStage(0, false);
+  startAutoCycle();
 })();
