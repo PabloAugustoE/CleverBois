@@ -546,7 +546,7 @@ a.whatsapp-float .whatsapp-float__label {
   box-shadow: 0 0 8px rgba(183, 243, 74, 0.65);
 }
 
-@keyframes galleryDotFill6s {
+@keyframes galleryDotFill8s {
   from {
     width: 0%;
   }
@@ -556,7 +556,7 @@ a.whatsapp-float .whatsapp-float__label {
 }
 
 .gallery-dot.is-active .gallery-dot__fill {
-  animation: galleryDotFill6s 6000ms linear forwards;
+  animation: galleryDotFill8s 8000ms linear forwards;
 }
 
 .gallery-dot.is-done .gallery-dot__fill {
@@ -778,11 +778,6 @@ a.whatsapp-float .whatsapp-float__label {
 }
 
 @media (max-width: 768px) {
-  /* Oculta "Previa de proyectos" únicamente en la navegación móvil */
-  .mobile-drawer__nav a.drawer-link[href="#previa-portafolio"] {
-    display: none;
-  }
-
   #lineas.section {
     padding-block: 1.75rem;
   }

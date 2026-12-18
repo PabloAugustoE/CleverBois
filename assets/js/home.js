@@ -83,7 +83,7 @@
 
     setInterval(() => {
       applySlide(current + 1);
-    }, 6000);
+    }, 8000);
   }
 
   const previewMarquee = document.getElementById("portfolioPreviewMarquee");
