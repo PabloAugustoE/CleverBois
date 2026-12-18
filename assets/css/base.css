@@ -25,9 +25,13 @@ body {
   overflow-x: hidden;
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
+}
+
+img {
   height: auto;
 }
 
