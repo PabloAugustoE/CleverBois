@@ -778,6 +778,11 @@ a.whatsapp-float .whatsapp-float__label {
 }
 
 @media (max-width: 768px) {
+  /* Oculta "Previa de proyectos" únicamente en la navegación móvil */
+  .mobile-drawer__nav a.drawer-link[href="#previa-portafolio"] {
+    display: none;
+  }
+
   #lineas.section {
     padding-block: 1.75rem;
   }
