@@ -2,27 +2,27 @@
   const slides = [
     {
       kicker: "SITIOS WEB & EDICIÓN DE VIDEO",
-      title: "UNA WEB CLARA, UN VIDEO QUE ATRAE",
-      desc: "Creamos sitios web rápidos que guían sin dudas y editamos videos con ritmo visual que retienen la atención y generan confianza.",
+      title: "TU NEGOCIO MECERE DESTACAR",
+      desc: "Combinamos paginas web con videos publicitarios para conectar con tus clientes.",
       img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1100&q=80",
       alt: "Diseño y creación de sitios web en creative0",
-      badge: "@creative0 · Web y Video"
+      badge: "@creative0 · Sitios Web y Video"
     },
     {
-      kicker: "CREACIÓN DE SITIOS WEB · REMAX PRIME",
-      title: "NAVEGACIÓN SIMPLE QUE CONVIERTE",
-      desc: "Sitios web estructurados con claridad, carga ágil y contacto directo para que tus visitantes encuentren lo que buscan sin fricción.",
+      kicker: "EDICIÓN · PRODUCCIÓN DE VIDEO",
+      title: "VIDEOS PUBLICITARIOS",
+      desc: "Editamos videos publicitarios para dar a conocer tus servicios y productos.",
       img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=80",
       alt: "Estructura y diseño de sitios web para marcas y negocios",
-      badge: "Sitios Web · Diseño y Desarrollo"
+      badge: "Edición · Producción de video"
     },
     {
-      kicker: "EDICIÓN DE VIDEO · CASA HERMANOS",
-      title: "RITMO, CORTES Y COLOR QUE RETIENEN",
-      desc: "Montaje de video con intención narrativa, transiciones limpias y ajuste visual para destacar en redes, web y presentaciones.",
+      kicker: "SITIOS WEB",
+      title: "CREACIÓN DE SITIOS WEB",
+      desc: "Creamos sitios web con tiendas online y te acompañamos en cada etapa hasta lograr los resultados que buscas.",
       img: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1100&q=80",
       alt: "Edición de video, montaje y dirección visual en creative0",
-      badge: "Edición de Video · Montaje"
+      badge: "Sitios Web · Tiendas Online"
     }
   ];
 
